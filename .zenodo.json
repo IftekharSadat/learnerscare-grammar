@@ -1,0 +1,7 @@
+{
+  "title": "LearnersCare Grammar",
+  "description": "Interactive English grammar learning engine with narrated explanations, exercises and speaking practice. React and TypeScript PWA.",
+  "upload_type": "software",
+  "creators": [{"name": "Iftekhar-Ur-Rahman, Syed", "orcid": "0009-0002-8414-8346", "affiliation": "LearnersCare Inc"}],
+  "keywords": ["English grammar", "language learning", "educational technology", "PWA", "LearnersCare"]
+}
