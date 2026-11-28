@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "LearnersCare Grammar"
+abstract: "Interactive English grammar learning engine with narrated explanations, exercises and speaking practice. React and TypeScript PWA."
+type: software
+authors:
+  - family-names: "Iftekhar-Ur-Rahman"
+    given-names: "Syed"
+    orcid: "https://orcid.org/0009-0002-8414-8346"
+    affiliation: "LearnersCare Inc"
+repository-code: "https://github.com/IftekharSadat/learnerscare-grammar"
+url: "https://learnerscare.com/"
+keywords:
+  - "English grammar"
+  - "language learning"
+  - "educational technology"
+  - "PWA"
+  - "LearnersCare"
