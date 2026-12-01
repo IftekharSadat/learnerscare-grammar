@@ -6,9 +6,12 @@ import { unlockSfx } from './engine/sfx';
 import { useStore } from './engine/store';
 import type { Manifest, Unit } from './engine/types';
 import { navigate, useRoute } from './router';
+import { Dashboard } from './screens/Dashboard';
+import { Landing } from './screens/Landing';
 import { MapScreen } from './screens/MapScreen';
 import { Pip } from './ui/basics';
 import { SettingsSheet } from './ui/Settings';
+import { Shell } from './ui/Shell';
 
 const NodeScreen = lazy(() => import('./screens/NodeScreen').then((m) => ({ default: m.NodeScreen })));
 const ProfileScreen = lazy(() => import('./screens/Profile').then((m) => ({ default: m.ProfileScreen })));
@@ -20,7 +23,7 @@ const FixItScreen = lazy(() => import('./screens/Profile').then((m) => ({ defaul
 function Splash({ text }: { text: string }) {
   return (
     <div className="grid min-h-[100dvh] place-items-center p-6 text-center" role="status">
-      <div><Pip mood="think" size={84} /><p className="mt-3 font-extrabold">{text}</p></div>
+      <div><Pip mood="think" size={84} /><span className="mx-auto mt-3 block h-6 w-6 animate-spin rounded-full border-4 border-[color:var(--line)] border-t-[color:var(--primary)]" aria-hidden="true" /><p className="mt-3 font-extrabold">{text}</p></div>
     </div>
   );
 }
@@ -58,6 +61,7 @@ export default function App() {
   useEffect(() => { if (route.name !== 'node') narration.stop(); }, [route.name]);
   useEffect(() => { if (unit) document.title = `Unit ${unit.number} · ${unit.title} — LearnersCare`; }, [unit]);
 
+  if (route.name === 'landing') return <><Landing /><SettingsSheet open={settingsOpen} onClose={() => setSettingsOpen(false)} /></>;
   if (error) return <div className="grid min-h-[100dvh] place-items-center p-6 text-center"><div><p className="font-display text-2xl">Something went wrong</p><p className="mt-2 font-semibold text-muted">{error}</p><button className="btn btn-primary mt-4" onClick={() => location.reload()}>Try again</button></div></div>;
   if (!hydrated || !manifest || !unit) return <Splash text="Loading your unit…" />;
 
@@ -68,9 +72,14 @@ export default function App() {
         {route.name === 'lab' && labEnabled ? <SpeechLab unit={unit} />
           : route.name === 'node' && route.nodeId === 'talk' && unit.journey.some((n) => n.kind === 'talk') ? <TalkScreen key={unit.id} unit={unit} />
           : route.name === 'node' && route.nodeId ? <NodeScreen key={unit.id + route.nodeId} unit={unit} nodeId={route.nodeId} />
-          : route.name === 'profile' ? <ProfileScreen unit={unit} />
-          : route.name === 'fixit' ? <FixItScreen unit={unit} later={route.query.get('later') === '1'} />
-          : <main id="main" tabIndex={-1} className="outline-none"><MapScreen unit={unit} manifest={manifest} /></main>}
+          : (
+            <Shell route={route} unitId={unit.id}>
+              {route.name === 'dashboard' ? <Dashboard unit={unit} manifest={manifest} />
+                : route.name === 'profile' ? <ProfileScreen unit={unit} />
+                : route.name === 'fixit' ? <FixItScreen unit={unit} later={route.query.get('later') === '1'} />
+                : <main id="main" tabIndex={-1} className="outline-none"><MapScreen unit={unit} manifest={manifest} /></main>}
+            </Shell>
+          )}
       </Suspense>
       <SettingsSheet open={settingsOpen} onClose={() => setSettingsOpen(false)} />
       <div aria-live="polite" className="pointer-events-none fixed inset-x-0 top-3 z-50 flex justify-center px-4">

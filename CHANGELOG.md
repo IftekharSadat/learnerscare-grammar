@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.0-rc.2 — reviewer UI fixes
+### Added
+- Landing page (hero, key features, how it works, screenshots, benefits) with a Live Demo button; the demo opens at `#/app`.
+- Dashboard (streak, XP, badges, continue card, Fix-it summary, friendly empty states).
+- Sidebar navigation on desktop and a bottom tab bar on phones; loading spinner; two-column stats on small screens.
+- Marketplace images (1920x1080 cover and screenshots, 1080x1080 square) in `MARKETPLACE_MEDIA/v2/`.
+### Changed
+- Smoke test now opens `/#/app`.
+
 ## 1.0.0-rc.1 — release candidate (not yet published)
 ### Added
 - Rights-cleared **sample unit** (unit-900): original explanations, 4 exercises (16 questions + 4 worked examples),

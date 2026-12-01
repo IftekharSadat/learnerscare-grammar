@@ -25,8 +25,8 @@ A narrated, game-like web app (installable PWA, works offline) that turns a gram
 - **Optional LLM proxy** for more natural partner replies — off by default, never judges answers.
 
 Not implemented / not verified: real-world speech accuracy (tested with a mock recogniser only), recorded partner
-voices (browser voice is used), on-device speech recognition (config slot, untested), accounts or cloud sync,
-a public demo. See `docs/BLOCKERS.md`.
+voices (browser voice is used), on-device speech recognition (config slot, untested), accounts or cloud sync.
+See `docs/BLOCKERS.md`.
 
 ## Technology
 Vite 8 · React 18 · TypeScript (strict) · Zustand · Framer Motion · Tailwind CSS · vite-plugin-pwa (Workbox) ·

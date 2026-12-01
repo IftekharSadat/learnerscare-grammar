@@ -9,7 +9,7 @@ const unit = JSON.parse(readFileSync(`content/units/${unitId}/unit.json`, 'utf8'
 test('map loads, first explanation node plays to the end, an exercise accepts a typed answer, progress persists', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
-  await page.goto('/');
+  await page.goto('/#/app');
   await expect(page.getByTestId('continue')).toBeVisible();
   await expect(page.getByRole('heading', { level: 1 })).toContainText(unit.title);
   const first = unit.journey[0];
@@ -40,7 +40,7 @@ test('map loads, first explanation node plays to the end, an exercise accepts a 
     await expect(page.getByTestId('official-card')).toContainText(item.officialAnswer.split(' / ')[0]);
   }
   await page.waitForTimeout(400);
-  await page.goto('/');
+  await page.goto('/#/app');
   await page.reload();
   await expect(page.getByTestId(`node-${first.id}`)).toHaveAttribute('data-done', '1');
   expect(errors).toEqual([]);
