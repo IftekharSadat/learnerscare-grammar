@@ -38,7 +38,7 @@ export default defineConfig({
 // package.json: drop the script that needs the (excluded) Unit 1 sources
 const pkg = JSON.parse(readFileSync(join(OUT, 'package.json'), 'utf8'));
 delete pkg.scripts.ingest; delete pkg.scripts['audit:sync']; delete pkg.scripts.screens;
-pkg.version = '1.0.0-rc.2';
+pkg.version = '1.0.2';
 writeFileSync(join(OUT, 'package.json'), JSON.stringify(pkg, null, 2) + '\n');
 
 

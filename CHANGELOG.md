@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0-rc.2 — reviewer UI fixes
+## 1.0.2 — reviewer UI fixes
 ### Added
 - Landing page (hero, key features, how it works, screenshots, benefits) with a Live Demo button; the demo opens at `#/app`.
 - Dashboard (streak, XP, badges, continue card, Fix-it summary, friendly empty states).
@@ -9,7 +9,7 @@
 ### Changed
 - Smoke test now opens `/#/app`.
 
-## 1.0.0-rc.1 — release candidate
+## 1.0.0 — first release (earlier labelled 1.0.0-rc.1)
 ### Added
 - Rights-cleared **sample unit** (unit-900): original explanations, 4 exercises (16 questions + 4 worked examples),
   Mistake Hunt and a 10-turn Talk draft — so the engine can be distributed without textbook material.

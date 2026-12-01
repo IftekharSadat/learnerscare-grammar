@@ -1,5 +1,7 @@
 # LearnersCare Interactive English Grammar — engine + Unit 1
 
+**Live demo:** https://grammar.learnerscare.com
+
 A narrated, game-like web app (installable PWA, works offline) that turns a grammar unit into
 **explain → practise → speak → complete**. It is an engine plus a content pipeline: units are data.
 
