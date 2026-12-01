@@ -9,7 +9,7 @@
 ### Changed
 - Smoke test now opens `/#/app`.
 
-## 1.0.0-rc.1 — release candidate (not yet published)
+## 1.0.0-rc.1 — release candidate
 ### Added
 - Rights-cleared **sample unit** (unit-900): original explanations, 4 exercises (16 questions + 4 worked examples),
   Mistake Hunt and a 10-turn Talk draft — so the engine can be distributed without textbook material.

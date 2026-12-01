@@ -13,7 +13,7 @@ const skip = (src) => !/(__pycache__|node_modules|\.DS_Store)/.test(src);
 for (const d of ['src', 'public', 'schema', 'deploy']) copy(d, d, skip);
 copy('tools', 'tools', (s) => skip(s) && !/tools\/(peek\.mjs|sheet\.py|screens\.mjs|screens-talk\.mjs)$|unit-001/.test(s));
 copy('server', 'server', skip);
-copy('content-sample', 'content');
+copy(existsSync('content-sample') ? 'content-sample' : 'content', 'content');
 mkdirSync(join(OUT, 'tests')); mkdirSync(join(OUT, 'e2e')); mkdirSync(join(OUT, 'docs'));
 for (const t of ['engine.test.ts', 'proxy-limits.test.ts', 'sample-unit.test.tsx', 'scalability.test.tsx']) copy(`tests/${t}`);
 copy('e2e/smoke.spec.ts');
@@ -38,7 +38,7 @@ export default defineConfig({
 // package.json: drop the script that needs the (excluded) Unit 1 sources
 const pkg = JSON.parse(readFileSync(join(OUT, 'package.json'), 'utf8'));
 delete pkg.scripts.ingest; delete pkg.scripts['audit:sync']; delete pkg.scripts.screens;
-pkg.version = '1.0.0-rc.1';
+pkg.version = '1.0.0-rc.2';
 writeFileSync(join(OUT, 'package.json'), JSON.stringify(pkg, null, 2) + '\n');
 
 
